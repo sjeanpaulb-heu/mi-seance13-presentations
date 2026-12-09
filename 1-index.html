@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing international · Séance 13 · Présentations</title>
+<style>
+:root{--bg:#0B0F2B;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#F5F6FF;--mut:#A9B2E6;--a:#2EE6C5;--b:#8A6BFF;--gold:#FFD166;--red:#FF5C6C;--green:#3DDC97}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);background-image:radial-gradient(900px 500px at 10% -10%,rgba(138,107,255,.4),transparent),radial-gradient(800px 500px at 100% 0%,rgba(46,230,197,.22),transparent);background-attachment:fixed}
+nav{display:flex;gap:8px;padding:10px 18px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+nav b{color:var(--gold);margin-right:10px}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+.tab.on{background:linear-gradient(90deg,var(--a),var(--b));color:#0B0F2B;font-weight:700;border-color:transparent}
+.view{display:none;padding:18px}.view.on{display:block}
+/* slides */
+#slides.on{display:flex;flex-direction:column;height:calc(100vh - 56px)}
+#stage{flex:1;position:relative;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);overflow:hidden}
+.slide{position:absolute;inset:0;padding:4vh 5vw;display:none;flex-direction:column;justify-content:safe center}
+.slide.on{display:flex}
+.tag{color:var(--a);font-weight:700;letter-spacing:.04em;font-size:clamp(13px,1.6vw,20px);margin-bottom:1.2vh}
+.slide h2{color:var(--gold);font-size:clamp(26px,4.2vw,56px);line-height:1.1;margin-bottom:3vh}
+.slide li,.slide p{font-size:clamp(18px,2.4vw,32px);line-height:1.4;margin:1vh 0}
+.slide ul{padding-left:1.2em}
+.slide ul.dense li{font-size:clamp(15px,1.9vw,26px);margin:.6vh 0}
+.big{font-size:clamp(34px,6vw,80px)!important;color:var(--gold);font-weight:800;line-height:1.1}
+.q{background:#1A1F4A;border:2px solid var(--a);border-radius:16px;padding:2vh 2vw;margin-top:3vh;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:2vh}
+.box{background:#1A1F4A;border:2px solid var(--a);border-radius:16px;padding:3vh 1.5vw;text-align:center;font-size:clamp(20px,2.8vw,36px);font-weight:700}
+.cols.five .box{font-size:clamp(13px,1.7vw,22px);padding:3vh .5vw;overflow-wrap:anywhere}
+.box.b{border-color:var(--b)}.box.r{border-color:var(--red)}
+.box small{display:block;font-weight:400;font-size:.6em;color:var(--mut);margin-top:6px}
+.photo{width:100%;max-height:30vh;object-fit:cover;border-radius:14px;margin-bottom:2vh}
+.credit{font-size:11px;color:var(--mut);margin-top:-1.4vh;margin-bottom:1.5vh}
+.wcbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.5vh}
+.wcbar input{flex:1;min-width:200px;background:rgba(11,15,43,.8);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:clamp(15px,1.8vw,22px)}
+#wcBox{flex:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;overflow:hidden;min-height:20vh;max-height:46vh}
+.bub{border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:#0B0F2B;padding:6px;line-height:1.05;transition:all .35s;overflow:hidden}
+.mut{color:var(--mut)}
+.ctrl{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;gap:8px;flex-wrap:wrap}
+button.act{background:linear-gradient(90deg,var(--a),var(--b));color:#0B0F2B;font-weight:700;border:none;border-radius:10px;padding:10px 20px;font-size:15px;cursor:pointer}
+button.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 15px;font-size:14px;cursor:pointer}
+.pick{margin-left:auto;display:flex;gap:8px;align-items:center}
+#pickName{color:var(--gold);font-weight:800;font-size:18px;min-width:90px}
+/* reading, quiz */
+.wrap{max-width:900px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0}
+.card h2{color:var(--gold);font-size:21px;margin-bottom:8px}.card h3{color:var(--a);font-size:16px;margin:12px 0 4px}
+.card p,.card li{font-size:16px;line-height:1.6}.card ul{padding-left:20px}
+.src{font-size:13px;color:var(--mut)}
+.qq{margin:16px 0}.qq .t{font-weight:700;margin-bottom:8px;font-size:16px}
+.opt{display:block;width:100%;text-align:left;background:rgba(11,15,43,.7);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:15px;cursor:pointer}
+.opt:hover{border-color:var(--a)}
+.opt.ok{border-color:var(--green);background:rgba(61,220,151,.15)}.opt.ko{border-color:var(--red);background:rgba(255,92,108,.15)}
+.fb{font-size:14px;color:var(--mut);margin-top:6px;display:none}
+.score{font-size:30px;color:var(--gold);font-weight:800}
+textarea{width:100%;min-height:150px;background:rgba(11,15,43,.7);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;font-size:15px;font-family:inherit}
+.timer{font-size:clamp(60px,12vw,160px);font-weight:800;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:1.2vh 1.6vw;text-align:left;margin-top:1vh}
+.tl b{color:var(--a);font-size:clamp(16px,2.1vw,28px);white-space:nowrap}
+.tl span{font-size:clamp(16px,2.1vw,28px)}
+.tl .brk{color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style>
+</head><body>
+<nav><b>Marketing international</b><button class="tab on" data-v="slides">Slides</button><button class="tab" data-v="names">Prénoms</button></nav>
+<section class="view on" id="slides"><div id="stage">
+<div class="slide"><div class="tag">MARKETING INTERNATIONAL · SÉANCE 13 SUR 16</div><h2 class="big">Aujourd'hui, vous présentez</h2><p>Votre fiche marché « Bridgetown-Paris » : une entreprise de la Barbade qui veut entrer sur un marché européen, adaptée à la culture du marché tiré.</p><img class="photo" src="https://marketing-intl-culture-3dec2026.netlify.app/img/carlisle.jpg" alt="Carlisle Bay, Barbade" style="max-height:24vh"><div class="credit">Carlisle Bay, Barbade · Wikimedia Commons (CC0)</div></div>
+
+<div class="slide"><div class="tag">AUJOURD'HUI · 08:30-10:30</div><h2 class="">Le déroulé de la séance</h2><div class="tl">
+<b>08:30-08:40</b><span>Déroulé, règles, tirage de l'ordre de passage</span>
+<b>08:40-09:30</b><span>Présentations : 5 minutes + 2 minutes de questions par groupe</span>
+<b class="brk">09:30-09:40</b><span class="brk">Pause</span>
+<b>09:40-10:05</b><span>Présentations (suite)</span>
+<b>10:05-10:15</b><span>Points : les notes de la séance</span>
+<b>10:15-10:23</b><span>Ce qui reste du cours et la suite de la théorie</span>
+<b>10:23-10:30</b><span>Devoir de révision et dossier final</span></div>
+<p class="mut" style="font-size:.75em">Horaires indicatifs : on s'adapte au nombre de groupes.</p></div>
+
+<div class="slide"><div class="tag">RÈGLES</div><h2 class="">Comment on présente</h2><ul><li>5 slides maximum, 5 minutes, puis 2 minutes de contestation</li><li>Une slide = une idée = une source = une image qui illustre le texte</li><li>Une personne par slide : chacun présente sa partie</li><li>On termine sur « la question qui vérifie »</li><li>Les groupes qui écoutent préparent une question</li></ul></div>
+
+<div class="slide"><div class="tag">DANS L'ORDRE</div><h2 class="">Les 5 slides de chaque groupe</h2><div class="cols five"><div class="box">1<small>Notre cible<br>(un chiffre sourcé)</small></div><div class="box b">2<small>Sous-culture 1<br>2 sources</small></div><div class="box">3<small>Sous-culture 2<br>2 sources, différente</small></div><div class="box b">4<small>Ce que nous changeons<br>message, canal ou prix</small></div><div class="box">5<small>La question qui vérifie</small></div></div></div>
+
+<div class="slide"><div class="tag">TIRAGE AU SORT</div><h2 class="">Ordre de passage</h2><div class="wcbar"><label class="mut">Nombre de groupes</label><input id="nG" type="number" min="1" max="30" value="10" style="max-width:110px;flex:0"><button class="act" id="drawG">Tirer l'ordre</button></div><p id="orderOut" class="big" style="font-size:clamp(22px,3.4vw,46px)!important;line-height:1.5">Cliquez sur « Tirer l'ordre ».</p></div>
+
+<div class="slide"><div class="tag">CHRONO</div><h2 class="">À vous : 5 minutes</h2><div class="timer" id="tm">5:00</div><div class="wcbar" style="justify-content:center"><button class="act" id="t5">Présentation 5:00</button><button class="act" id="t2">Questions 2:00</button><button class="ghost" id="tgo">Démarrer / Pause</button><button class="ghost" id="trs">Remise à zéro</button></div></div>
+
+<div class="slide"><div class="tag">CONTESTATION · 2 MINUTES</div><h2 class="">Le groupe qui conteste</h2><ul><li>Qu'est-ce que le groupe a supposé sans le vérifier ?</li><li>Où est la source de ce chiffre ?</li><li>Cette sous-culture change-t-elle vraiment une décision ?</li><li>Pourquoi cette adaptation, et pas une autre ?</li></ul><p class="mut">Rappel : la culture explique une tendance, jamais une personne.</p></div>
+
+<div class="slide"><div class="tag">POINTS</div><h2 class="">Comment les points sont donnés</h2><ul class="dense"><li><b>+15</b> Adaptation justifiée par un insight culturel sourcé</li><li><b>+20</b> La même adaptation s'appuie en plus sur un témoignage d'expert (le meilleur score)</li><li><b>+15</b> Par sous-culture de la cible, trouvée dans le marché tiré, avec 2 sources différentes (2 minimum)</li><li><b>+10</b> La sous-culture change vraiment une décision (message, canal ou prix), et le groupe explique pourquoi</li><li><b>0</b> Sous-culture sans source, inventée ou clichée</li><li><b>0</b> Cliché sans source</li></ul></div>
+
+<div class="slide"><div class="tag">BILAN</div><h2 class="">Les notes de la séance</h2><p>Retours groupe par groupe : ce qui marche, ce qu'il faut sourcer.</p><div class="q">Votre fiche sera relue avec ces critères. Quelles sources ajouteriez-vous avant de la rendre définitive ?</div></div>
+
+<div class="slide"><div class="tag">CE QUI RESTE</div><h2 class="">Trois séances avant la fin</h2><div class="cols"><div class="box">Aujourd'hui<small>séance 13 sur 16 : vos présentations</small></div><div class="box b">Mardi 5 janvier<small>08:30 et 10:45 (2 séances)</small></div><div class="box">Lundi 8 février<small>dernière séance</small></div></div><p>À la fin du cours : le dossier d'entrée sur un marché, défendu en groupe.</p></div>
+
+<div class="slide"><div class="tag">APERÇU · LA SUITE</div><h2 class="">Prochaine théorie</h2><ul><li><b>Le prix à l'international</b> : comment fixer un prix selon le marché</li><li><b>Les incoterms</b> : qui paie quoi, et qui porte le risque, pendant le transport</li><li><b>La douane</b> : droits et formalités à l'entrée</li><li><b>Puis la distribution et la logistique</b> : comment le produit arrive au client</li></ul><p class="mut">Cela mène au dossier d'entrée sur un marché.</p></div>
+
+<div class="slide"><div class="tag">DEVOIR DE RÉVISION</div><h2 class="">Avant la prochaine séance</h2><ul><li>Cherchez ces notions à l'avance : prix à l'international, incoterms, douane, distribution</li><li>Pour chacune : une définition courte, un exemple d'entreprise réelle, une source</li><li>En classe, on écrit ensemble les questions</li></ul><div class="q">Venez avec vos recherches : c'est ce qui sert pour votre dossier final.</div></div>
+
+<div class="slide"><div class="tag">À RETENIR</div><h2 class="">Aujourd'hui, en une phrase</h2><p class="big" style="font-size:clamp(28px,4.4vw,60px)!important">La culture explique une tendance, jamais une personne.</p><p>Merci pour vos présentations. Prochaine séance : mardi 5 janvier, 08:30.</p></div>
+</div>
+<div class="ctrl"><button class="ghost" id="prev">← Précédent</button><span id="cnt" class="mut"></span>
+<div class="pick"><span id="pickName"></span><button class="ghost" id="pickBtn">Tirer un prénom</button><button class="ghost" id="absBtn">Absent</button></div>
+<button class="act" id="next">Suivant →</button></div></section>
+<section class="view" id="names"><div class="wrap"><div class="card"><h2>Liste de prénoms</h2><p class="mut">Un prénom par ligne : supprimez les absents. La liste reste dans ce navigateur (rien n'est envoyé). Elle alimente le bouton « Tirer un prénom ».</p>
+<textarea id="roster"></textarea><button class="act" id="rsave" style="margin-top:10px">Enregistrer</button> <span id="rmsg" class="mut"></span></div></div></section>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v))});
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function fit(el){el.style.zoom=1;let z=1;while(el.scrollHeight>el.clientHeight+1&&z>0.5){z-=0.04;el.style.zoom=z}}
+window.addEventListener('resize',()=>fit(S[i]));
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));fit(S[i]);$('#cnt').textContent=(i+1)+' / '+S.length}
+$('#prev').onclick=()=>show(i-1);$('#next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(!$('#slides').classList.contains('on')||['TEXTAREA','INPUT'].includes(e.target.tagName))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}if(['ArrowLeft','PageUp'].includes(e.key))show(i-1)});
+show(0);
+const RK='mkt-intl-roster-v2';
+const DEFAULT=["Abdallah", "Ali", "Amani", "Aminata", "Anatole", "Anne-Sudandra", "Benjamin", "Carina", "Chabani", "Chloe D.", "Clarisse", "Cristiano", "Dalva", "Diane", "Dounia", "Enzo", "Ethan", "Gaspar", "Ilias", "Issrâa", "Jeade", "Justine P.", "Khadidja Djamila", "Leïna", "Lise", "Léa", "Léna", "Madina", "Mahé", "Manon", "Mariama C.", "Mariama T.", "Methida Kassandra", "Meïssa", "Mohamed", "Myriem", "Nathanael", "Norhane", "Rafik", "Rayane", "Rayhana", "Romain", "Rémi", "Salome", "Sarah", "Sofiane", "Soya", "Valentin", "Wassim", "Yanis", "Ymani", "Zakaria"];
+let ROSTER=[];try{ROSTER=JSON.parse(localStorage.getItem(RK))||[]}catch(e){}
+if(!ROSTER.length)ROSTER=DEFAULT.slice();
+$('#roster').value=ROSTER.join('\n');
+$('#rsave').onclick=()=>{ROSTER=$('#roster').value.split('\n').map(x=>x.trim()).filter(Boolean);localStorage.setItem(RK,JSON.stringify(ROSTER));$('#rmsg').textContent=ROSTER.length+' prénoms enregistrés'};
+let pool=[];
+$('#absBtn').onclick=()=>{const n=$('#pickName').textContent;ROSTER=ROSTER.filter(x=>x!==n);pool=pool.filter(x=>x!==n);localStorage.setItem(RK,JSON.stringify(ROSTER));$('#roster').value=ROSTER.join('\n');$('#pickName').textContent='';$('#pickBtn').click()};
+$('#pickBtn').onclick=()=>{if(!ROSTER.length){$('#pickName').textContent='Liste vide';return}if(!pool.length)pool=ROSTER.slice();const k=Math.floor(Math.random()*pool.length);$('#pickName').textContent=pool.splice(k,1)[0]};
+$('#drawG').onclick=()=>{const n=Math.max(1,Math.min(30,+$('#nG').value||1));const a=Array.from({length:n},(_,k)=>k+1);for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}$('#orderOut').innerHTML=a.map((g,k)=>(k+1)+'. Groupe '+g).join(' &nbsp;·&nbsp; ');fit(S[i])};
+let sec=300,run=false,tmr=null;
+function draw(){$('#tm').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');$('#tm').style.color=sec<=30&&sec>0?'var(--red)':'var(--gold)'}
+function setT(v){sec=v;run=false;clearInterval(tmr);draw()}
+$('#t5').onclick=()=>setT(300);$('#t2').onclick=()=>setT(120);$('#trs').onclick=()=>setT(300);
+$('#tgo').onclick=()=>{if(run){run=false;clearInterval(tmr);return}run=true;tmr=setInterval(()=>{if(sec>0){sec--;draw()}else{run=false;clearInterval(tmr)}},1000)};
+</script></body></html>
